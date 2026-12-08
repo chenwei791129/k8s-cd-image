@@ -9,13 +9,13 @@ ARG KUBECTL_VERSION
 # Renovate bumps these through the `# renovate:` comments
 # (customManagers:dockerfileVersions in renovate.json).
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=v4.3.0
+ARG HELM_VERSION=v4.3.3
 # renovate: datasource=github-releases depName=databus23/helm-diff
-ARG HELM_DIFF_VERSION=v3.15.15
+ARG HELM_DIFF_VERSION=v3.15.16
 # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize extractVersion=^kustomize/(?<version>v.+)$
 ARG KUSTOMIZE_VERSION=v5.8.3
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=v4.54.1
+ARG YQ_VERSION=v4.54.3
 
 # Downloads run natively on the build host (no QEMU) and fetch the TARGETARCH
 # binaries. Each one is checked against the checksum file its project publishes
