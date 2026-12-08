@@ -96,7 +96,7 @@ FROM alpine:3.24.2@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4c
 # sh, curl for health checks and webhooks, git and openssh-client for GitOps
 # write-back and kustomize remote bases, jq for `kubectl -o json`.
 # gettext-envsubst ships only envsubst, not the whole gettext toolchain.
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache && apk add --no-cache \
       bash \
       curl \
       gettext-envsubst \
