@@ -9,13 +9,13 @@ ARG KUBECTL_VERSION
 # Renovate bumps these through the `# renovate:` comments
 # (customManagers:dockerfileVersions in renovate.json).
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=v4.3.0
+ARG HELM_VERSION=v4.3.3
 # renovate: datasource=github-releases depName=databus23/helm-diff
-ARG HELM_DIFF_VERSION=v3.15.15
+ARG HELM_DIFF_VERSION=v3.15.16
 # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize extractVersion=^kustomize/(?<version>v.+)$
 ARG KUSTOMIZE_VERSION=v5.8.3
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=v4.54.1
+ARG YQ_VERSION=v4.54.3
 
 # Downloads run natively on the build host (no QEMU) and fetch the TARGETARCH
 # binaries. Each one is checked against the checksum file its project publishes
@@ -96,7 +96,7 @@ FROM alpine:3.24.2@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4c
 # sh, curl for health checks and webhooks, git and openssh-client for GitOps
 # write-back and kustomize remote bases, jq for `kubectl -o json`.
 # gettext-envsubst ships only envsubst, not the whole gettext toolchain.
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache && apk add --no-cache \
       bash \
       curl \
       gettext-envsubst \
